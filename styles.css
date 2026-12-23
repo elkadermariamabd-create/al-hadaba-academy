@@ -1714,3 +1714,21 @@ h1, h2, h3, h4 {
     font-size: 0.78rem;
   }
 }
+
+
+/* Academy identity, social link and privacy notice */
+.brand-logo{display:block;width:54px;height:54px;flex:0 0 54px;object-fit:contain;border-radius:50%;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow-xs)}
+.topbar-link[aria-label*="فيسبوك"],.footer-social a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.privacy-hint{margin-top:1rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-subtle);color:var(--ink-700);line-height:1.8;font-size:.92rem}
+.privacy-consent{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;color:var(--ink-700);line-height:1.8;cursor:pointer}
+.privacy-consent input{width:1.1rem;height:1.1rem;margin-top:.35rem;flex:0 0 auto;accent-color:var(--teal-800)}
+.privacy-consent a{color:var(--teal-800);text-decoration:underline;text-underline-offset:3px}
+.privacy-page{max-width:850px;margin:0 auto;padding:clamp(1.5rem,5vw,3.5rem) 1rem}
+.privacy-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:clamp(1rem,3vw,2rem)}
+.privacy-page h1,.privacy-page h2{color:var(--teal-900)}
+.privacy-page h1{margin:1rem 0}
+.privacy-page h2{margin:1.8rem 0 .55rem;font-size:1.2rem}
+.privacy-page p{line-height:1.9;color:var(--ink-700);margin:.7rem 0}
+.privacy-page a{color:var(--teal-800);text-decoration:underline}
+.privacy-back{display:inline-block;margin-bottom:1rem}
+@media(max-width:480px){.brand-logo{width:46px;height:46px;flex-basis:46px}}

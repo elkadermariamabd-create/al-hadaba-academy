@@ -5,6 +5,13 @@
 const ACADEMY_PHONE = '01146192879';
 const ACADEMY_WA = '201146192879';
 
+// Escape user-controlled values before placing them in receipt markup.
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+
 const COURSES = [
   {
     id: 'physics-3sec',
@@ -450,6 +457,13 @@ function setupEvents() {
     const courseName = document.getElementById('course-select').value.trim() || 'لم يُحدد بعد';
     const notes = document.getElementById('student-notes').value.trim();
 
+    const consent = document.getElementById('privacy-consent');
+    if (!consent?.checked) {
+      errorBox.textContent = 'من فضلك وافق على سياسة الخصوصية قبل تجهيز طلب الحجز.';
+      errorBox.classList.add('visible');
+      return;
+    }
+
     const digits = phone.replace(/\D/g, '');
     if (name.length < 3) {
       errorBox.textContent = 'من فضلك أدخل اسم الطالب أو ولي الأمر بشكل صحيح.';
@@ -485,10 +499,10 @@ function setupEvents() {
 
     document.getElementById('receipt-details').innerHTML = `
       <div class="receipt-row"><span>رقم الطلب:</span><strong dir="ltr" class="tabular">${refCode}</strong></div>
-      <div class="receipt-row"><span>الاسم:</span><strong>${name}</strong></div>
-      <div class="receipt-row"><span>رقم الطالب:</span><strong dir="ltr" class="tabular">${phone}</strong></div>
-      <div class="receipt-row"><span>المسار:</span><strong>${stage}</strong></div>
-      <div class="receipt-row"><span>نظام الحضور:</span><strong>${mode}</strong></div>
+      <div class="receipt-row"><span>الاسم:</span><strong>${escapeHTML(name)}</strong></div>
+      <div class="receipt-row"><span>رقم الطالب:</span><strong dir="ltr" class="tabular">${escapeHTML(phone)}</strong></div>
+      <div class="receipt-row"><span>المسار:</span><strong>${escapeHTML(stage)}</strong></div>
+      <div class="receipt-row"><span>نظام الحضور:</span><strong>${escapeHTML(mode)}</strong></div>
       <div class="receipt-row"><span>رقم الأكاديمية:</span><strong dir="ltr" class="tabular">${ACADEMY_PHONE}</strong></div>
     `;
 
