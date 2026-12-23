@@ -1732,3 +1732,24 @@ h1, h2, h3, h4 {
 .privacy-page a{color:var(--teal-800);text-decoration:underline}
 .privacy-back{display:inline-block;margin-bottom:1rem}
 @media(max-width:480px){.brand-logo{width:46px;height:46px;flex-basis:46px}}
+
+
+/* Specialized learning pathways: nursing and information technology */
+.pathways-heading{margin:2.6rem 0 1.25rem;text-align:center}
+.pathways-heading h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin:.35rem 0}
+.pathways-heading p{color:var(--ink-500);font-size:.95rem}
+.specialized-pathways-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
+.specialized-pathway-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.6rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:flex-start}
+.pathway-symbol{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.45rem;font-weight:800;margin-bottom:.9rem}
+.pathway-symbol--care{background:#e6f2ed;color:#28704f}
+.pathway-symbol--tech{background:var(--teal-100);color:var(--teal-900);font-size:1.2rem}
+.pathway-kicker{font-size:.78rem;font-weight:800;color:var(--sand-600);margin-bottom:.3rem}
+.specialized-pathway-card h3{font-size:1.25rem;margin-bottom:.45rem}
+.specialized-pathway-card>p:not(.pathway-disclaimer){color:var(--ink-500);font-size:.92rem;line-height:1.75;margin-bottom:.7rem}
+.pathway-points{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin:.25rem 0 1.1rem;width:100%}
+.pathway-points li{position:relative;padding-right:1.35rem;color:var(--ink-700);font-size:.9rem;line-height:1.65}
+.pathway-points li::before{content:"✓";position:absolute;right:0;top:0;color:var(--sand-600);font-weight:800}
+.pathway-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:.65rem 1rem;border-radius:var(--radius-full);background:var(--teal-900);color:#fff;font-weight:700;font-size:.88rem}
+.pathway-cta:hover{background:var(--teal-800);color:#fff}
+.pathway-disclaimer{font-size:.76rem;line-height:1.65;color:var(--ink-500);border-top:1px solid var(--border);padding-top:.75rem;margin-top:1rem;width:100%}
+@media(max-width:760px){.specialized-pathways-grid{grid-template-columns:1fr}}
