@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elkadermariamabd-create.github.io/al-hadaba-academy/sitemap.xml
